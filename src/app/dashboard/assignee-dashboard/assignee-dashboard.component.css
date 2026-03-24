@@ -1,0 +1,171 @@
+/* Shell - fills viewport, no page scroll */
+.its-shell {
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.its-sidebar {
+  width: 250px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: #1f2a30 !important;
+}
+
+.its-avatar {
+  object-fit: cover;
+  border: 3px solid rgba(255, 255, 255, 0.12);
+}
+
+.its-logout {
+  border-radius: 12px;
+}
+
+/* Main content area */
+.its-main {
+  height: 100vh;
+  overflow: hidden;
+  background: #f4f6f8;
+}
+
+/* Top bar */
+.its-topbar {
+  flex-shrink: 0;
+  background: #f3b300;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.its-search {
+  width: min(720px, 58vw);
+}
+
+.its-search-input {
+  height: 42px;
+  border-radius: 10px 0 0 10px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.its-search-btn {
+  height: 42px;
+  border-radius: 0 10px 10px 0;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.its-search-btn:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.its-title {
+  color: #2b2b2b;
+}
+
+/* Kanban board - fills remaining height */
+.its-kanban {
+  min-height: 0;
+  overflow: hidden;
+  flex: 1 1 auto;
+}
+
+.its-kanban-row {
+  height: 100%;
+  min-height: 0;
+}
+
+.its-col {
+  min-height: 0;
+}
+
+/* Column scrolling */
+.its-col-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+/* Custom scrollbar for columns */
+.its-col-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.its-col-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.its-col-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+}
+
+.its-col-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Column headers */
+.its-head {
+  background: #e9ecef;
+  border-radius: 12px;
+  padding: 10px 12px;
+  border-top: 4px solid #bbbdbf;
+  font-weight: 600;
+}
+
+.its-head-todo {
+  border-top-color: #DA291C;
+}
+
+.its-head-dev {
+  border-top-color: #ED8B00;
+}
+
+.its-head-test {
+  border-top-color: #00A9E0;
+}
+
+.its-head-done {
+  border-top-color: #43B02A;
+}
+
+.its-pill {
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.875rem;
+}
+
+/* Issue cards */
+.its-issue {
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.its-issue:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Clamp description to 2 lines */
+.its-clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .its-sidebar {
+    width: 200px;
+  }
+  
+  .its-search {
+    width: 50vw;
+  }
+  
+  .its-title {
+    font-size: 1rem;
+  }
+}

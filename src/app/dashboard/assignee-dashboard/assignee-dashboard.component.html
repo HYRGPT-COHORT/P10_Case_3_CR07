@@ -1,0 +1,184 @@
+<div class="d-flex its-shell">
+
+  <!-- SIDEBAR -->
+  <div class="its-sidebar bg-dark text-white p-3 d-flex flex-column">
+
+    <div class="text-center mb-4">
+      <img [src]="user?.profile" class="rounded-circle mb-2 its-avatar" width="80" height="80" />
+      <h6 class="mb-0">{{user?.name}}</h6>
+      <small class="text-warning">{{user?.email}}</small>
+    </div>
+
+    <div class="text-center mb-4">
+      <h5 class="mb-0">{{issues.length}}</h5>
+      <small>Issues Assigned</small>
+    </div>
+
+    <button class="btn btn-outline-warning mt-auto its-logout" routerLink="/login">Logout</button>
+
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="flex-grow-1 d-flex flex-column its-main">
+
+    <!-- HEADER -->
+    <div class="its-topbar d-flex justify-content-between align-items-center">
+
+      <!-- SEARCH -->
+      <div class="its-search">
+        <div class="input-group">
+          <input
+            type="text"
+            class="form-control its-search-input"
+            placeholder="Search issue by summary or description"
+            [(ngModel)]="searchText"
+            (input)="applyFilters()"
+          />
+          <button class="btn its-search-btn" type="button" (click)="applyFilters()" aria-label="Search">
+            🔍
+          </button>
+        </div>
+      </div>
+
+      <!-- TITLE -->
+      <h4 class="mb-0 fw-bold its-title">Issue Tracking System</h4>
+
+    </div>
+
+    <!-- KANBAN BOARD -->
+    <div class="container-fluid p-3 its-kanban flex-grow-1">
+      <div class="row g-3 its-kanban-row">
+
+        <!-- TODO -->
+        <div class="col d-flex flex-column its-col">
+          <div class="its-head its-head-todo d-flex justify-content-between align-items-center mb-2">
+            <span>≡ TO DO</span>
+            <span class="badge bg-danger its-pill">{{getIssuesByStatus('TODO').length}}</span>
+          </div>
+
+          <div class="its-col-scroll">
+            <div *ngFor="let i of getIssuesByStatus('TODO')"
+                 class="card p-2 mb-2 its-issue"
+                 (click)="goToDetails(i.issueId)">
+
+              <div class="d-flex justify-content-between">
+                <b>Id: {{i.issueId}}</b>
+                <small class="text-muted">{{i.createdOn | date:'dd-MM-yyyy'}}</small>
+              </div>
+
+              <div class="fw-semibold mt-1">{{i.summary}}</div>
+              <div class="small text-muted its-clamp">{{i.description}}</div>
+
+              <div class="d-flex justify-content-between align-items-center mt-2">
+                <div class="d-flex align-items-center gap-2">
+                  <img [src]="user?.profile" width="32" height="32" class="rounded-circle border" />
+                  <small>{{user?.name}}</small>
+                </div>
+                <span class="badge bg-danger">{{i.priority}}</span>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- DEVELOPMENT -->
+        <div class="col d-flex flex-column its-col">
+          <div class="its-head its-head-dev d-flex justify-content-between align-items-center mb-2">
+            <span>&lt;/&gt; DEVELOPMENT</span>
+            <span class="badge bg-warning text-dark its-pill">{{getIssuesByStatus('DEVELOPMENT').length}}</span>
+          </div>
+
+          <div class="its-col-scroll">
+            <div *ngFor="let i of getIssuesByStatus('DEVELOPMENT')"
+                 class="card p-2 mb-2 its-issue"
+                 (click)="goToDetails(i.issueId)">
+
+              <div class="d-flex justify-content-between">
+                <b>#{{i.issueId}}</b>
+                <small class="text-muted">{{i.createdOn | date:'dd-MM-yyyy'}}</small>
+              </div>
+
+              <div class="fw-semibold mt-1">{{i.summary}}</div>
+              <div class="small text-muted its-clamp">{{i.description}}</div>
+
+              <div class="d-flex justify-content-between align-items-center mt-2">
+                <div class="d-flex align-items-center gap-2">
+                  <img [src]="user?.profile" width="32" height="32" class="rounded-circle border" />
+                  <small>{{user?.name}}</small>
+                </div>
+                <span class="badge bg-warning text-dark">{{i.priority}}</span>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- TESTING -->
+        <div class="col d-flex flex-column its-col">
+          <div class="its-head its-head-test d-flex justify-content-between align-items-center mb-2">
+            <span>🧪 TESTING</span>
+            <span class="badge bg-info text-dark its-pill">{{getIssuesByStatus('TESTING').length}}</span>
+          </div>
+
+          <div class="its-col-scroll">
+            <div *ngFor="let i of getIssuesByStatus('TESTING')"
+                 class="card p-2 mb-2 its-issue"
+                 (click)="goToDetails(i.issueId)">
+
+              <div class="d-flex justify-content-between">
+                <b>#{{i.issueId}}</b>
+                <small class="text-muted">{{i.createdOn | date:'dd-MM-yyyy'}}</small>
+              </div>
+
+              <div class="fw-semibold mt-1">{{i.summary}}</div>
+              <div class="small text-muted its-clamp">{{i.description}}</div>
+
+              <div class="d-flex justify-content-between align-items-center mt-2">
+                <div class="d-flex align-items-center gap-2">
+                  <img [src]="user?.profile" width="32" height="32" class="rounded-circle border" />
+                  <small>{{user?.name}}</small>
+                </div>
+                <span class="badge bg-info">{{i.priority}}</span>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- COMPLETED -->
+        <div class="col d-flex flex-column its-col">
+          <div class="its-head its-head-done d-flex justify-content-between align-items-center mb-2">
+            <span>✔ COMPLETED</span>
+            <span class="badge bg-success its-pill">{{getIssuesByStatus('COMPLETED').length}}</span>
+          </div>
+
+          <div class="its-col-scroll">
+            <div *ngFor="let i of getIssuesByStatus('COMPLETED')"
+                 class="card p-2 mb-2 its-issue"
+                 (click)="goToDetails(i.issueId)">
+
+              <div class="d-flex justify-content-between">
+                <b>#{{i.issueId}}</b>
+                <small class="text-muted">{{i.createdOn | date:'dd-MM-yyyy'}}</small>
+              </div>
+
+              <div class="fw-semibold mt-1">{{i.summary}}</div>
+              <div class="small text-muted its-clamp">{{i.description}}</div>
+
+              <div class="d-flex justify-content-between align-items-center mt-2">
+                <div class="d-flex align-items-center gap-2">
+                  <img [src]="user?.profile" width="32" height="32" class="rounded-circle border" />
+                  <small>{{user?.name}}</small>
+                </div>
+                <span class="badge bg-success">{{i.priority}}</span>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>

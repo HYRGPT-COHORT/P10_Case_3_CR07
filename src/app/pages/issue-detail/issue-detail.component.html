@@ -1,0 +1,48 @@
+<div class="d-flex its-shell">
+
+  <app-sidebar></app-sidebar>
+
+  <!-- Main -->
+  <div class="flex-grow-1 its-main">
+
+    <div class="its-topbar px-4">
+      <h4>Issue Details</h4>
+    </div>
+
+    <div class="p-4">
+
+      <div class="card p-4 shadow-sm">
+
+        <div class="d-flex justify-content-between">
+          <h5>{{issue.summary}}</h5>
+
+          <button class="btn btn-dark" (click)="goToEdit()">
+            Edit Issue
+          </button>
+        </div>
+
+        <p class="text-muted mt-2">{{issue.description}}</p>
+
+        <hr>
+
+        <div class="row">
+          <div class="col-md-6">
+            <p><b>Type:</b> {{issue.type}}</p>
+            <p><b>Priority:</b> {{issue.priority}}</p>
+            <p><b>Tags:</b> {{issue.tags}}</p>
+            <p><b>Story Point:</b> {{issue.storyPoint}}</p>
+          </div>
+
+          <div class="col-md-6">
+            <p><b>Status:</b> {{issue.status}}</p>
+            <p><b>Assignee:</b> {{issue.assignee}}</p>
+            <p><b>Sprint:</b> {{issue.sprint}}</p>
+            <p><b>Created On:</b> {{issue.createdOn}}</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>

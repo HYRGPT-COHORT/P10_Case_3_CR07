@@ -1,0 +1,137 @@
+<div class="d-flex its-shell">
+
+  <app-sidebar></app-sidebar>
+
+  <!-- Main -->
+  <div class="flex-grow-1 its-main">
+
+    <div class="its-topbar px-4">
+      <h4>Edit Issue</h4>
+    </div>
+
+    <div class="p-4">
+
+      <div class="card p-4 shadow-sm">
+
+        <form *ngIf="issueForm" [formGroup]="issueForm" (ngSubmit)="onSubmit()" class="row g-3">
+
+          <div class="col-md-6">
+            <label>Summary</label>
+            <input class="form-control" formControlName="summary">
+            <small class="text-danger"
+  *ngIf="issueForm.get('summary')?.touched && issueForm.get('summary')?.invalid">
+  Must be 5–100 characters
+</small>
+          </div>
+
+          <div class="col-md-6">
+            <label>Type</label>
+            <select class="form-select" formControlName="type">
+              <option value="TASK">TASK</option>
+              <option value="BUG">BUG</option>
+              <option value="STORY">STORY</option>
+              <option value="EPIC">EPIC</option>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+  <label>Project *</label>
+  <select class="form-select" formControlName="projectId">
+    <option value="">Select Project</option>
+    <option *ngFor="let p of projects" [value]="p.projectId">
+      {{p.projectName}}
+    </option>
+  </select>
+
+  <small class="text-danger"
+    *ngIf="issueForm.get('projectId')?.touched && issueForm.get('projectId')?.invalid">
+    Project is required
+  </small>
+</div>
+          <div class="col-md-6">
+            <label>Priority</label>
+            <select class="form-select" formControlName="priority">
+              <option value="LOW">LOW</option>
+              <option value="MEDIUM">MEDIUM</option>
+              <option value="HIGH">HIGH</option>
+              <option value="CRITICAL">CRITICAL</option>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label>Status</label>
+            <select class="form-select" formControlName="status">
+              <option value="TODO">TODO</option>
+              <option value="DEVELOPMENT">DEVELOPMENT</option>
+              <option value="TESTING">TESTING</option>
+              <option value="COMPLETED">COMPLETED</option>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label>Assignee</label>
+            <select class="form-select" formControlName="assignee">
+              <option *ngFor="let u of users" [value]="u.userId">
+                {{u.name}}
+              </option>
+            </select>
+            <small class="text-danger"
+  *ngIf="issueForm.get('assignee')?.touched && issueForm.get('assignee')?.invalid">
+  Assignee is required
+</small>
+          </div>
+
+          <div class="col-md-6">
+            <label>Sprint</label>
+            <input class="form-control" formControlName="sprint">
+            <small class="text-danger"
+  *ngIf="issueForm.get('sprint')?.touched && issueForm.get('sprint')?.invalid">
+  Must be a positive number
+</small>
+          </div>
+
+          <div class="col-12">
+            <label>Description</label>
+            <textarea class="form-control" formControlName="description"></textarea>
+            <small class="text-danger"
+  *ngIf="issueForm.get('description')?.touched && issueForm.get('description')?.invalid">
+  Must be 10–500 characters
+</small>
+          </div>
+
+          <div class="col-md-6">
+            <label>Tags</label>
+            <input class="form-control" formControlName="tags">
+          </div>
+
+          <div class="col-md-6">
+            <label>Story Point</label>
+            <input type="number" class="form-control" formControlName="storyPoint">
+            <small class="text-danger"
+  *ngIf="issueForm.get('storyPoint')?.touched && issueForm.get('storyPoint')?.invalid">
+  Must be a positive number
+</small>
+
+<span class="text-danger" *ngIf="issueForm.get('storyPoint')?.errors?.['notPrime']">
+    Only prime numbers allowed (2,3,5,7...)
+  </span>
+          </div>
+
+          <div class="col-12 text-center mt-3">
+            <button class="btn btn-warning"
+  [disabled]="issueForm.invalid || loading">
+  {{ loading ? 'Updating...' : 'EDIT' }}
+</button>
+
+            <button type="button" class="btn btn-outline-warning ms-2" (click)="resetForm()">
+              RESET
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+  </div>
+</div>

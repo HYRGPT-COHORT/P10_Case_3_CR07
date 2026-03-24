@@ -1,0 +1,195 @@
+<div class="d-flex its-shell">
+
+  <app-sidebar></app-sidebar>
+
+  <!-- Main -->
+  <div class="flex-grow-1 its-main">
+
+    <!-- Topbar -->
+    <div class="its-topbar d-flex justify-content-between align-items-center px-4">
+      <h4>Issue Tracking System</h4>
+    </div>
+
+    <div class="p-4">
+
+      <div class="card p-4 shadow-sm">
+
+        <h5 class="mb-3">Create Issue</h5>
+
+        <form [formGroup]="issueForm" (ngSubmit)="onSubmit()" class="row g-3">
+
+          <!-- Summary -->
+          <div class="col-md-6">
+            <label>Summary *</label>
+            <input type="text" class="form-control" formControlName="summary">
+
+<small class="text-danger" *ngIf="(f['summary'].touched || submitted) && f['summary'].errors">
+
+  <span *ngIf="f['summary'].errors['required']">
+    Summary is required
+  </span>
+
+  <span *ngIf="f['summary'].errors['maxlength']">
+    Max 150 characters allowed
+  </span>
+
+  <span *ngIf="f['summary'].errors['pattern']">
+    Only letters, numbers and - / | . allowed
+  </span>
+
+</small>
+          </div>
+
+          <!-- Type -->
+          <div class="col-md-6">
+            <label>Type *</label>
+            <select class="form-select" formControlName="type">
+              <option value="">Select Type</option>
+              <option value="BUG">Bug</option>
+              <option value="TASK">Task</option>
+              <option value="STORY">Story</option>
+              <option value="EPIC">Epic</option>
+            </select>
+            <small class="text-danger"
+  *ngIf="(f['type'].touched || submitted) && f['type'].invalid">
+  Type is required
+</small>
+          </div>
+
+          <!-- Project -->
+          <div class="col-md-6">
+            <label>Project ID *</label>
+            <select class="form-select" formControlName="projectId">
+  <option value="">Select Project</option>
+  <option *ngFor="let p of projects" [value]="p.projectId">
+    {{p.projectName}}
+  </option>
+</select>
+
+<small class="text-danger"
+  *ngIf="(f['projectId'].touched || submitted) && f['projectId'].invalid">
+  Project is required
+</small>
+          </div>
+
+          <!-- Priority -->
+          <div class="col-md-6">
+            <label>Priority *</label>
+            <select class="form-select" formControlName="priority">
+              <option value="">Select Priority</option>
+              <option value="LOW">Low</option>
+              <option value="MEDIUM">Medium</option>
+              <option value="HIGH">High</option>
+              <option value="CRITICAL">Critical</option>
+            </select>
+            <small class="text-danger"
+  *ngIf="(f['priority'].touched || submitted) && f['priority'].invalid">
+  Priority is required
+</small>
+          </div>
+
+          <!-- Description -->
+          <div class="col-md-6">
+            <label>Description</label>
+            <textarea class="form-control" formControlName="description"></textarea>
+
+<small class="text-danger"
+  *ngIf="f['description'].touched && f['description'].errors?.['maxlength']">
+  Min 10 Max 500 characters allowed
+</small>
+          </div>
+
+          <!-- Assignee -->
+          <div class="col-md-6">
+            <label>Assignee</label>
+            <select class="form-select" formControlName="assignee">
+              <option value="">Select Assignee</option>
+              <option *ngFor="let u of users" [value]="u.userId">
+                {{ u.name }}
+              </option>
+            </select>
+            <small class="text-danger"
+  *ngIf="(f['assignee'].touched || submitted) && f['assignee'].invalid">
+  Assignee is required
+</small>
+          </div>
+
+          <!-- Tags -->
+          <div class="col-md-6">
+            <label>Tags</label>
+            <input type="text" class="form-control" formControlName="tags">
+
+<small class="text-danger"
+  *ngIf="f['tags'].touched && f['tags'].errors?.['maxlength']">
+  Max 100 characters allowed
+</small>
+          </div>
+
+          <!-- Sprint -->
+          <div class="col-md-6">
+            <label>Sprint</label>
+            <input type="number" class="form-control" formControlName="sprint">
+
+<small class="text-danger"
+  *ngIf="(f['sprint'].touched || submitted) && f['sprint'].invalid">
+  Sprint must be a positive number
+</small>
+          </div>
+
+          <!-- Story Points -->
+          <div class="col-md-6">
+            <label>Story Points</label>
+            <input type="number" class="form-control" formControlName="storyPoint">
+
+<small class="text-danger"
+  *ngIf="(f['storyPoint'].touched || submitted) && f['storyPoint'].errors">
+
+  <span *ngIf="f['storyPoint'].errors['required']">
+    Story point is required
+  </span>
+
+  <span *ngIf="f['storyPoint'].errors['notPrime']">
+    Only prime numbers allowed (2,3,5,7...)
+  </span>
+
+</small>
+          </div>
+
+          <!-- Status -->
+          <div class="col-md-6">
+            <label>Status</label>
+            <select class="form-select" formControlName="status">
+              <option value="TODO">To Do</option>
+              <option value="DEVELOPMENT">Development</option>
+              <option value="TESTING">Testing</option>
+              <option value="COMPLETED">Completed</option>
+            </select>
+          </div>
+
+          <!-- Buttons -->
+          <div class="col-12 d-flex gap-3 mt-3 justify-content-center">
+            <button class="btn btn-warning"
+  type="submit"
+  [disabled]="issueForm.invalid || loading">
+
+  {{ loading ? 'Creating...' : 'Create' }}
+
+</button>
+
+            <button type="button" class="btn btn-outline-warning" (click)="resetForm()">
+              Reset
+            </button>
+          </div>
+
+        </form>
+
+        <!-- Error -->
+        <div *ngIf="errorMessage" class="alert alert-danger mt-3">
+          {{ errorMessage }}
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>

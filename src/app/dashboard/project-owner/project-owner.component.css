@@ -1,0 +1,167 @@
+:host { 
+  display: block; 
+  height: 100vh; 
+}
+
+/* ===== ROOT LAYOUT ===== */
+
+.its-shell { 
+  height: 100vh; 
+  display: flex;
+  overflow: hidden; 
+}
+
+.its-main { 
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;   /* 🔥 IMPORTANT */
+  overflow: hidden; 
+}
+
+/* ===== CONTENT AREA ===== */
+
+/* MAIN FIX STARTS HERE */
+
+.its-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.its-kanban {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.its-kanban-row {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+}
+
+.its-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.card{
+  flex-shrink:0;
+}
+
+.ts-dashboard{
+  flex: 0 0 auto;
+}
+.is-content > div:last-child{
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.its-project-wrapper{
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/*SCROLL AREA */
+.kanban-col-body {
+  flex: 1;
+  flex-grow: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 6px;
+}
+
+/* ===== SCROLLBAR (OPTIONAL CLEAN LOOK) ===== */
+
+.kanban-col-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.kanban-col-body::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+}
+
+/* ===== HEADER (NO CHANGE) ===== */
+
+.kanban-col-header {
+  background: #eeeeee;
+  border-radius: 6px;
+  padding: 10px 12px;
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  border-top: 4px solid #BBBDBF; 
+}
+
+.k-todo { border-top-color: #DA291C; }
+.k-dev  { border-top-color: #ED8B00; }
+.k-test { border-top-color: #00A9E0; }
+.k-done { border-top-color: #43B02A; }
+
+/* ===== OTHER EXISTING STYLES (UNCHANGED) ===== */
+
+.topbar {
+  background: #f3b300;
+  color: #1f1f1f;
+  flex: 0 0 auto;
+}
+
+.sidebar {
+  width: 250px;
+  flex: 0 0 auto;
+  overflow: hidden;
+}
+
+.main {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.its-navitem .nav-link {
+  color: inherit;
+  text-decoration: none;
+  display: block;
+  padding: 0.5rem 1rem;
+}
+
+.its-navitem.active .nav-link {
+  font-weight: bold;
+  background-color: #f8f9fa; 
+}
+
+.its-navitem .nav-link:hover {
+  background-color: #e9ecef;
+  cursor: pointer;
+}
+
+/* ===== EMPTY STATE ===== */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 80px;
+}
+
+.empty-state h4 {
+  font-weight: 600;
+}
+
+.empty-state button {
+  padding: 8px 20px;
+}

@@ -1,0 +1,38 @@
+<div class="d-flex its-shell">
+<!-- SIDEBAR -->
+  <div class="its-sidebar bg-dark text-white p-3 d-flex flex-column">
+    <div class="text-center mb-4">
+      <img [src]="user?.profile" class="rounded-circle mb-2 its-avatar" width="80" height="80" />
+      <h6 class="mb-0">{{user?.name}}</h6>
+      <small class="text-warning">{{user?.email}}</small>
+    </div>
+
+    <div class="d-flex justify-content-between mb-4 text-center its-metrics">
+      <div class="w-50">
+        <h5 class="mb-0">{{projects.length}}</h5>
+        <small>Projects<br />Created</small>
+      </div>
+      <div class="its-divider"></div>
+      <div class="w-50">
+        <h5 class="mb-0">{{issues.length}}</h5>
+        <small>Issues<br />Created</small>
+      </div>
+    </div>
+
+    <ul class="nav flex-column its-nav">
+  <li class="nav-item mb-2 its-navitem active">
+    <a routerLink="/project-owner">🏠  Project Dashboard</a>
+  </li>
+
+  <li class="nav-item mb-2 its-navitem">
+    <a routerLink="/create-project">➕  Create Project</a>
+  </li>
+
+  <li class="nav-item mb-2 its-navitem">
+    <a routerLink="/create-issue">🐞  Create Issue</a>
+  </li>
+</ul>
+
+    <button class="btn btn-outline-warning mt-auto its-logout" routerLink="/login">Logout</button>
+  </div>
+</div>
